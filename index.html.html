@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pregunta: La Mona Lisa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0b0b0b;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      color: #ffffff;
+      text-align: center;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      text-align: center;
+      margin: 10px;
+      width: 250px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #0078ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0059b3;
+    }
+
+    #mensaje {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>¿Quién pintó la Mona Lisa?</h1>
+  <input type="text" id="respuesta" placeholder="Escribe tu respuesta aquí">
+  <button onclick="verificar()">Enviar</button>
+  <div id="mensaje"></div>
+
+  <script>
+    function verificar() {
+      const respuesta = document.getElementById("respuesta").value.trim().toLowerCase();
+      const mensaje = document.getElementById("mensaje");
+
+      // Aceptamos varias formas de escribirlo
+      if (
+        respuesta === "leonardo da vinci" ||
+        respuesta === "leonardo davinci" ||
+        respuesta === "da vinci"
+      ) {
+        mensaje.style.color = "lightgreen";
+        mensaje.textContent = "✅ ¡Correcto! Tu código es: 476";
+      } else {
+        mensaje.style.color = "red";
+        mensaje.textContent = "❌ Incorrecto, inténtalo de nuevo.";
+      }
+    }
+  </script>
+</body>
+</html>
